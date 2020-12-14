@@ -317,7 +317,7 @@
           <wrench>0 0 0 0 -0 0</wrench>
         </link>
       </model>
-      <model name='unit_box'>
+      <model name='demo_cube'>
         <pose frame=''>0.086297 0.252686 -0.007724 0 -0 0</pose>
         <scale>3.65051 3.35986 0.01483</scale>
         <link name='link'>
@@ -327,7 +327,7 @@
           <wrench>0 0 -9.8 0 -0 0</wrench>
         </link>
       </model>
-      <model name='unit_cylinder'>
+      <model name='demo_cylinder'>
         <pose frame=''>1.40569 0.25378 0.5 0 -0 0</pose>
         <scale>0.1393 0.1393 1</scale>
         <link name='link'>
