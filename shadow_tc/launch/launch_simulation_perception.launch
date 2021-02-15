@@ -19,7 +19,7 @@
     </include>
   </group>
 
-  <param name="robot_description" command="$(find xacro)/xacro '$(find fh_desc)/model.urdf'" />
+  <param name="robot_description" command="$(find xacro)/xacro '$(find fh_description)/model.urdf'" />
   
   <node args="0.85931 0.242068 1.04639 2.1 0 -1.57 /world /camera_depth_optical_frame 20" name="kinect_base_link" pkg="tf" type="static_transform_publisher" />
 
@@ -32,7 +32,7 @@
     <node name="urdf_spawner" pkg="gazebo_ros" type="spawn_model"
       args="-urdf -model smart_grasping_sandbox -file /tmp/smart_grasping_sandbox.gazebo.urdf -package_to_model" respawn="false" output="screen" >
       <param name="dummy_to_generate_gazebo_urdf_file"
-        command="rosrun xacro xacro.py -o /tmp/smart_grasping_sandbox.gazebo.urdf '$(find fh_desc)/model.urdf'" />
+        command="rosrun xacro xacro.py -o /tmp/smart_grasping_sandbox.gazebo.urdf '$(find fh_description)/model.urdf'" />
       <param name="dummy_to_convert_package_to_model"
         command="sed -i s@package://@model://@g /tmp/smart_grasping_sandbox.gazebo.urdf" />
     </node>
@@ -45,7 +45,7 @@
   <param name="arm_controller/allow_partial_joints_goal" value="true"/>
   <node name="arm_controller_spawner" pkg="controller_manager" type="controller_manager" args="spawn arm_controller" respawn="false" output="screen"/>
 
-  <rosparam command="load" file="$(find fh_desc)/config/hand_H_gazebo_trajectory.yaml"/>
+  <rosparam command="load" file="$(find fh_description)/config/hand_H_gazebo_trajectory.yaml"/>
   <node name="spawn_hand_controller" pkg="controller_manager" type="spawner" respawn="false" output="screen" args="--shutdown-timeout=1.0 --timeout=360.0 hand_controller" />
 
 </launch>
